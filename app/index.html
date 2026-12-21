@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Маршрут — Лиссабон и океан</title>
+  <meta name="description" content="Адаптивный планировщик путешествия: маршрут, бюджет, бронирования и чек-лист подготовки.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="Навигация">
+      <div class="sidebar-top">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M3 12c4-8 14-8 18 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M3 12c4 8 14 8 18 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".45"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>
+          </span>
+          <span class="brand-name">Маршрут</span>
+        </div>
+        <nav class="side-nav" aria-label="Разделы">
+          <a class="nav-item is-active" href="#cover" data-nav="today">
+            <span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="17" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M8 2v4M16 2v4M3 9h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            <span class="nav-label">План поездки</span>
+          </a>
+          <a class="nav-item" href="#route-section" data-nav="route">
+            <span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 6h10M4 12h10M4 18h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="19" cy="6" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor" opacity=".5"/></svg></span>
+            <span class="nav-label">Маршрут</span>
+          </a>
+          <a class="nav-item" href="#bookings-section" data-nav="bookings">
+            <span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7h16v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.6"/><path d="M8 4v4M16 4v4M4 10h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            <span class="nav-label">Бронирования</span>
+          </a>
+          <a class="nav-item" href="#budget-section" data-nav="budget">
+            <span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            <span class="nav-label">Бюджет</span>
+          </a>
+          <a class="nav-item" href="#prep-section" data-nav="prep">
+            <span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 7h10M7 12h10M7 17h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/></svg></span>
+            <span class="nav-label">Чек-листы</span>
+          </a>
+          <a class="nav-item" href="#notes-stub" data-nav="notes">
+            <span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 4h9l3 3v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.6"/><path d="M9 13h6M9 17h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            <span class="nav-label">Заметки</span>
+          </a>
+          <a class="nav-item" href="#files-stub" data-nav="files">
+            <span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.6"/></svg></span>
+            <span class="nav-label">Файлы</span>
+          </a>
+          <a class="nav-item" href="#guide-stub" data-nav="guide">
+            <span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16" stroke="currentColor" stroke-width="1.3"/></svg></span>
+            <span class="nav-label">Путеводитель</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="guide-card">
+          <div class="guide-avatars" aria-hidden="true">
+            <span class="avatar a1">А</span>
+            <span class="avatar a2">М</span>
+            <span class="avatar a3">Л</span>
+          </div>
+          <p class="guide-title">Местный гид</p>
+          <p class="guide-text">Подберёт прогулки и ответит на вопросы по маршруту.</p>
+          <button class="btn btn-ghost btn-small" type="button" id="guide-btn" data-action="guide-message">Написать</button>
+        </div>
+
+        <details class="demo-panel" id="demo-panel">
+          <summary class="demo-panel-summary">
+            <span>Демо состояния</span>
+            <span class="demo-chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="demo-panel-body">
+            <p class="demo-hint">Для записи и проверки экранов.</p>
+            <div class="demo-buttons">
+              <button type="button" class="demo-btn" data-action="set-demo" data-demo="loading">Loading</button>
+              <button type="button" class="demo-btn" data-action="set-demo" data-demo="error">Error</button>
+              <button type="button" class="demo-btn" data-action="set-demo" data-demo="empty">Empty</button>
+              <button type="button" class="demo-btn is-active" data-action="set-demo" data-demo="success">Success</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </aside>
+
+    <!-- Main column -->
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" type="button" id="mobile-menu-btn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-drawer">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+          <div class="topbar-brand-mobile">
+            <span class="brand-mark small" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 12c4-8 14-8 18 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M3 12c4 8 14 8 18 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".45"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>
+            </span>
+            <span class="brand-name">Маршрут</span>
+          </div>
+          <div class="search-pill" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m16.5 16.5 3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span>Поиск по поездке</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="topbar-pill" aria-hidden="true" title="Уведомления">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 4a4 4 0 0 0-4 4v2.5l-1.5 2.5h11L16 10.5V8a4 4 0 0 0-4-4Z" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 17a2.7 2.7 0 0 0 5 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span class="dot-indicator"></span>
+          </span>
+          <div class="user-chip">
+            <span class="user-avatar" aria-hidden="true">А</span>
+            <span class="user-name">Анна</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+        <div class="mobile-drawer-inner">
+          <div class="mobile-drawer-head">
+            <span class="brand-name">Разделы</span>
+            <button type="button" class="icon-btn" id="mobile-menu-close" aria-label="Закрыть меню">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <nav class="mobile-drawer-nav" aria-label="Разделы (мобильные)">
+            <a class="drawer-link" href="#cover" data-drawer-nav>План поездки</a>
+            <a class="drawer-link" href="#route-section" data-drawer-nav>Маршрут</a>
+            <a class="drawer-link" href="#bookings-section" data-drawer-nav>Бронирования</a>
+            <a class="drawer-link" href="#budget-section" data-drawer-nav>Бюджет</a>
+            <a class="drawer-link" href="#prep-section" data-drawer-nav>Подготовка</a>
+            <a class="drawer-link" href="#notes-stub" data-drawer-nav>Заметки</a>
+          </nav>
+
+          <details class="demo-panel demo-panel-mobile">
+            <summary class="demo-panel-summary">
+              <span>Демо состояния</span>
+              <span class="demo-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <div class="demo-panel-body">
+              <p class="demo-hint">Для записи и проверки экранов.</p>
+              <div class="demo-buttons">
+                <button type="button" class="demo-btn" data-action="set-demo" data-demo="loading">Loading</button>
+                <button type="button" class="demo-btn" data-action="set-demo" data-demo="error">Error</button>
+                <button type="button" class="demo-btn" data-action="set-demo" data-demo="empty">Empty</button>
+                <button type="button" class="demo-btn is-active" data-action="set-demo" data-demo="success">Success</button>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <main class="page" id="page">
+        <section class="cover card-surface" id="cover" aria-label="Обложка поездки">
+          <div class="cover-bg" aria-hidden="true">
+            <svg class="cover-route-svg" viewBox="0 0 900 260" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="routeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" style="stop-color:#F0705D;stop-opacity:0.9" />
+                  <stop offset="50%" style="stop-color:#6C4CF0;stop-opacity:0.9" />
+                  <stop offset="100%" style="stop-color:#2E8BC0;stop-opacity:0.9" />
+                </linearGradient>
+              </defs>
+              <path d="M40 210 C 140 210, 120 90, 240 110 S 360 210, 430 150 S 560 40, 640 90 S 760 200, 860 120" fill="none" stroke="url(#routeGrad)" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 10" opacity="0.9"/>
+              <g fill="#fff" stroke-width="2.5">
+                <circle cx="40" cy="210" r="7" stroke="#F0705D"/>
+                <circle cx="240" cy="110" r="7" stroke="#D889C8"/>
+                <circle cx="430" cy="150" r="9" stroke="#6C4CF0"/>
+                <circle cx="640" cy="90" r="7" stroke="#5A7FE8"/>
+                <circle cx="860" cy="120" r="7" stroke="#2E8BC0"/>
+              </g>
+              <g fill="#6B5A7A" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-style="italic">
+                <text x="20" y="245">Лиссабон</text>
+                <text x="210" y="88">Кашкайш</text>
+                <text x="408" y="185">Синтра</text>
+                <text x="610" y="68">Эрисейра</text>
+                <text x="830" y="98">океан</text>
+              </g>
+              <path d="M700 210c20-10 30-10 50 0s30 10 50 0 30-10 50 0" fill="none" stroke="#2E8BC0" stroke-width="1.5" opacity="0.25"/>
+              <path d="M700 225c20-10 30-10 50 0s30 10 50 0 30-10 50 0" fill="none" stroke="#2E8BC0" stroke-width="1.5" opacity="0.18"/>
+              <circle cx="820" cy="45" r="26" fill="#F6C76E" opacity="0.35"/>
+              <circle cx="820" cy="45" r="16" fill="#F6C76E" opacity="0.35"/>
+            </svg>
+          </div>
+          <div class="cover-content">
+            <div class="cover-main">
+              <p class="eyebrow">План поездки</p>
+              <h1 class="cover-title" id="trip-title">Лиссабон и океан</h1>
+              <p class="cover-meta" id="trip-meta">
+                <span class="meta-item" id="trip-dates">12–18 сентября</span>
+                <span class="meta-dot" aria-hidden="true">•</span>
+                <span class="meta-item" id="trip-duration">7 дней</span>
+              </p>
+              <div class="tempo-block">
+                <p class="tempo-label">Темп путешествия</p>
+                <div class="tempo-switch" role="radiogroup" aria-label="Темп путешествия">
+                  <button type="button" class="tempo-btn is-active" role="radio" aria-checked="true" data-action="set-tempo" data-tempo="calm" id="tempo-calm">Спокойно</button>
+                  <button type="button" class="tempo-btn" role="radio" aria-checked="false" data-action="set-tempo" data-tempo="intense" id="tempo-intense">Насыщенно</button>
+                </div>
+                <p class="tempo-hint" id="tempo-hint">Больше отдыха и прогулок без спешки.</p>
+              </div>
+            </div>
+            <div class="cover-side">
+              <div class="countdown-card">
+                <p class="countdown-label">До поездки</p>
+                <div class="countdown-grid" id="countdown" aria-live="polite">
+                  <div class="countdown-unit">
+                    <span class="countdown-value" id="cd-days">000</span>
+                    <span class="countdown-name">дней</span>
+                  </div>
+                  <div class="countdown-sep" aria-hidden="true">:</div>
+                  <div class="countdown-unit">
+                    <span class="countdown-value" id="cd-hours">00</span>
+                    <span class="countdown-name">часов</span>
+                  </div>
+                  <div class="countdown-sep" aria-hidden="true">:</div>
+                  <div class="countdown-unit">
+                    <span class="countdown-value" id="cd-mins">00</span>
+                    <span class="countdown-name">минут</span>
+                  </div>
+                  <div class="countdown-sep" aria-hidden="true">:</div>
+                  <div class="countdown-unit">
+                    <span class="countdown-value" id="cd-secs">00</span>
+                    <span class="countdown-name">секунд</span>
+                  </div>
+                </div>
+                <p class="countdown-note" id="countdown-note">Старт — 12 сентября 2027</p>
+              </div>
+              <div class="cover-stats">
+                <div class="cover-stat">
+                  <span class="cover-stat-value" id="stat-cities">5</span>
+                  <span class="cover-stat-label">точек маршрута</span>
+                </div>
+                <div class="cover-stat">
+                  <span class="cover-stat-value" id="stat-events">8</span>
+                  <span class="cover-stat-label">событий в плане</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="cover-route-strip" aria-hidden="true">
+            <span class="route-pill">Лиссабон</span>
+            <span class="route-line"></span>
+            <span class="route-pill">Кашкайш</span>
+            <span class="route-line"></span>
+            <span class="route-pill">Синтра</span>
+            <span class="route-line"></span>
+            <span class="route-pill">Эрисейра</span>
+            <span class="route-line"></span>
+            <span class="route-pill">океан</span>
+            <span class="route-line"></span>
+            <span class="route-pill">Лиссабон</span>
+          </div>
+        </section>
+
+        <section class="today-mobile card-surface" id="today-section" aria-label="Сегодня">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Мобильный режим</p>
+              <h2 class="section-title">Сегодня</h2>
+            </div>
+            <span class="today-badge" id="today-badge">День 1</span>
+          </div>
+          <div id="today-content" class="today-content">
+            <!-- rendered by JS -->
+          </div>
+        </section>
+
+        <div class="content-grid">
+          <section class="card-surface route-section" id="route-section" aria-label="Маршрут по дням">
+            <div class="section-head section-head-row">
+              <div>
+                <p class="eyebrow">План</p>
+                <h2 class="section-title">Маршрут по дням</h2>
+              </div>
+              <div class="route-nav">
+                <button type="button" class="icon-btn" data-action="prev-day" aria-label="Предыдущий день" id="prev-day-btn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 6 9 12l6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </button>
+                <span class="route-nav-label" id="route-nav-label">День 1 из 7</span>
+                <button type="button" class="icon-btn" data-action="next-day" aria-label="Следующий день" id="next-day-btn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="route-layout">
+              <div class="day-list" id="day-list" aria-label="Список дней">
+                <!-- rendered by JS -->
+              </div>
+              <div class="day-detail" id="day-detail" aria-live="polite">
+                <!-- rendered by JS -->
+              </div>
+            </div>
+          </section>
+
+          <section class="card-surface budget-section" id="budget-section" aria-label="Бюджет">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Финансы</p>
+                <h2 class="section-title">Бюджет</h2>
+              </div>
+              <p class="section-sub" id="budget-sub">за поездку</p>
+            </div>
+            <div id="budget-content">
+              <!-- rendered by JS -->
+            </div>
+          </section>
+
+          <section class="card-surface bookings-section" id="bookings-section" aria-label="Бронирования">
+            <div class="section-head section-head-row">
+              <div>
+                <p class="eyebrow">Документы и места</p>
+                <h2 class="section-title">Бронирования</h2>
+              </div>
+              <span class="muted-note" id="bookings-summary">0 из 4 подтверждено</span>
+            </div>
+            <div class="bookings-list" id="bookings-list">
+              <!-- rendered by JS -->
+            </div>
+          </section>
+
+          <section class="card-surface prep-section" id="prep-section" aria-label="Подготовка">
+            <div class="section-head section-head-row">
+              <div>
+                <p class="eyebrow">Перед выездом</p>
+                <h2 class="section-title">Чек-лист подготовки</h2>
+              </div>
+              <button type="button" class="btn btn-ghost btn-small btn-reset" data-action="reset-data" id="reset-btn" title="Вернуть демо-данные к исходному состоянию">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.3 6.5M4 11V5m0 6h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Сбросить учебные данные
+              </button>
+            </div>
+            <div class="prep-progress" id="prep-progress">
+              <!-- rendered by JS -->
+            </div>
+            <div class="checklist" id="checklist">
+              <!-- rendered by JS -->
+            </div>
+          </section>
+        </div>
+
+        <div class="stubs-row" id="notes-stub">
+          <section class="card-surface stub-card" aria-label="Заметки">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Дополнительно</p>
+                <h2 class="section-title">Заметки</h2>
+              </div>
+            </div>
+            <p class="stub-text">Место для заметок о поездке. В этой учебной версии раздел демонстрационный.</p>
+            <ul class="note-list">
+              <li class="note-item"><span class="note-dot coral"></span><span>Купить транспортную карту Viva Viagem в аэропорту.</span></li>
+              <li class="note-item"><span class="note-dot violet"></span><span>Забронировать столик в ресторане на набережной.</span></li>
+            </ul>
+          </section>
+          <section class="card-surface stub-card" id="guide-stub" aria-label="Путеводитель">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Дополнительно</p>
+                <h2 class="section-title">Путеводитель</h2>
+              </div>
+            </div>
+            <p class="stub-text">Короткие подсказки для маршрута «Лиссабон и океан».</p>
+            <div class="guide-tips">
+              <div class="guide-tip"><span class="guide-tip-icon sea" aria-hidden="true">☀</span><div><p class="guide-tip-title">Погода</p><p class="guide-tip-text">Сентябрь тёплый, берите лёгкую куртку для океана.</p></div></div>
+              <div class="guide-tip"><span class="guide-tip-icon violet" aria-hidden="true">⌁</span><div><p class="guide-tip-title">Транспорт</p><p class="guide-tip-text">Поезда до Кашкайша и Синтры ходят часто.</p></div></div>
+            </div>
+          </section>
+          <section class="card-surface stub-card" id="files-stub" aria-label="Файлы">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Дополнительно</p>
+                <h2 class="section-title">Файлы</h2>
+              </div>
+            </div>
+            <p class="stub-text">Билеты и подтверждения — всё под рукой.</p>
+            <div class="file-list">
+              <div class="file-item"><span class="file-icon" aria-hidden="true">PDF</span><span class="file-name">Билеты_Лиссабон.pdf</span><span class="file-meta">демо</span></div>
+              <div class="file-item"><span class="file-icon" aria-hidden="true">PDF</span><span class="file-name">Бронь_отеля.pdf</span><span class="file-meta">демо</span></div>
+            </div>
+          </section>
+        </div>
+
+        <footer class="page-footer">
+          <p>«Маршрут» — учебный проект. Все данные демонстрационные.</p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Основная навигация">
+    <button type="button" class="bottom-nav-item is-active" data-action="mobile-nav" data-target="today-section">
+      <span class="bottom-nav-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+      <span class="bottom-nav-label">Сегодня</span>
+    </button>
+    <button type="button" class="bottom-nav-item" data-action="mobile-nav" data-target="route-section">
+      <span class="bottom-nav-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 6h10M4 12h10M4 18h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="19" cy="6" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/></svg></span>
+      <span class="bottom-nav-label">Маршрут</span>
+    </button>
+    <button type="button" class="bottom-nav-item" data-action="mobile-nav" data-target="budget-section">
+      <span class="bottom-nav-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M7 7c0-1.7 2.2-3 5-3s5 1.3 5 3-2.2 3-5 3-5 1.3-5 3 2.2 3 5 3 5-1.3 5-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+      <span class="bottom-nav-label">Бюджет</span>
+    </button>
+    <button type="button" class="bottom-nav-item" data-action="mobile-nav" data-target="prep-section">
+      <span class="bottom-nav-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 7h10M9 12h10M9 17h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="m4 7 1 1 2-2M4 12l1 1 2-2M4 17l1 1 2-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+      <span class="bottom-nav-label">Подготовка</span>
+    </button>
+  </nav>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
